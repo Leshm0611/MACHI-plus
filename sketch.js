@@ -556,9 +556,10 @@ function drawMapPage(w) {
 
   drawSearch(w, 105);
 
-  // カテゴリ
+  // カテゴリメニュー
   let x = 14;
-  let y = 158;
+  let categoryY = 158;
+  let categoryBottom = categoryY;
 
   for (let cat of categories) {
 
@@ -568,90 +569,83 @@ function drawMapPage(w) {
 
     if (x + tw > w - 14) {
       x = 14;
-      y += 34;
+      categoryY += 34;
     }
 
-    let active =
-      selectedCategory === cat;
+    let active = selectedCategory === cat;
 
     fill(active ? C.green : C.white);
 
-    stroke(
-      active
-        ? C.green
-        : C.line
-    );
+    stroke(active ? C.green : C.line);
 
-    rect(x, y, tw, 27, 14);
+    rect(x, categoryY, tw, 27, 14);
 
     noStroke();
 
     fill(active ? C.white : C.dark);
 
     textAlign(CENTER, CENTER);
-    text(cat, x + tw / 2, y + 14);
+    text(cat, x + tw / 2, categoryY + 14);
 
     buttons.push({
       x: x,
-      y: y,
+      y: categoryY,
       w: tw,
       h: 27,
       action: "category",
       value: cat
     });
 
+    categoryBottom = categoryY + 27;
+
     x += tw + 6;
   }
 
-  let mapY = y + 39;
-  let mapH = height - mapY - 155;
-
   // 地図・一覧切り替え
+  let switchY = categoryBottom + 13;
+
   fill(C.white);
 
   rect(
     w - 150,
-    mapY - 34,
+    switchY,
     136,
-    28,
+    30,
     9
   );
 
-  fill(
-    viewMode === "map"
-      ? C.green
-      : C.gray
-  );
+  fill(viewMode === "map" ? C.green : C.gray);
 
   textSize(11);
+  textAlign(CENTER, CENTER);
 
-  text("地図", w - 113, mapY - 20);
+  text("地図", w - 116, switchY + 15);
 
-  fill(
-    viewMode === "list"
-      ? C.green
-      : C.gray
-  );
+  fill(viewMode === "list" ? C.green : C.gray);
 
-  text("一覧", w - 48, mapY - 20);
+  text("一覧", w - 48, switchY + 15);
 
   buttons.push({
     x: w - 150,
-    y: mapY - 34,
+    y: switchY,
     w: 68,
-    h: 28,
+    h: 30,
     action: "view",
     value: "map"
   });
 
   buttons.push({
     x: w - 82,
-    y: mapY - 34,
+    y: switchY,
     w: 68,
-    h: 28,
+    h: 30,
     action: "view",
     value: "list"
   });
+
+  // 地図・一覧の表示領域
+  let mapY = switchY + 39;
+  let mapH = height - mapY - 155;
 
   if (viewMode === "map") {
 
